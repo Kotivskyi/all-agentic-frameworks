@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(grep:*)",
+      "Bash(python:*)",
+      "Bash(curl:*)",
+      "Bash(for i in 1 2 3)",
+      "Bash(do echo \"=== Run $i ===\" python patterns/react/run_evals.py --framework openai)",
+      "Bash(cat:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: ReAct pattern with OpenAI SDK implementation\n\n- Project structure with shared utilities (config, tracing, eval_utils)\n- ReAct pattern with OpenAI SDK agent (9-10/10 eval pass rate)\n- 10 evaluation scenarios testing tool chaining and multi-step reasoning\n- OpenRouter integration with free model recommendations\n- Claude Code skills for framework guidance\n- Langfuse tracing support (optional)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n)\")"
+    ]
+  }
+}

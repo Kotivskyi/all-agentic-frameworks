@@ -1,0 +1,87 @@
+# ReAct Pattern Evaluation Scenarios
+#
+# These scenarios test framework capabilities for the ReAct pattern:
+# - Tool calling and result handling
+# - Multi-step reasoning with observations
+# - Chaining tool results
+# - Iterative problem solving
+#
+# NOT testing: model knowledge, complex reasoning without tools
+
+scenarios:
+  # Basic tool usage - explicitly require tool use
+  - name: single_search
+    description: Basic single tool call - search
+    task: "Use the search tool to find the capital of France."
+    expected_contains:
+      - "Paris"
+    max_steps: 3
+
+  - name: single_calculation
+    description: Basic single tool call - calculator
+    task: "Use the calculator tool to compute 125 * 8."
+    expected_contains:
+      - "1000"
+    max_steps: 3
+
+  # Tool chaining - search then calculate
+  - name: search_then_calculate
+    description: Search for a value, then perform calculation on it
+    task: "Use the calculator to convert 330 meters to feet (multiply by 3.281)."
+    expected_contains:
+      - "1082"
+    max_steps: 5
+
+  - name: lookup_and_convert
+    description: Look up information and convert units
+    task: "Search for the height of the Empire State Building, then use the calculator to convert it to feet (multiply meters by 3.281)."
+    expected_contains:
+      - "feet"
+    max_steps: 5
+
+  # Multi-step search
+  - name: sequential_lookups
+    description: Multiple searches to gather information
+    task: "First search for the capital of Japan, then search for the population of that city."
+    expected_contains:
+      - "Tokyo"
+      - "million"
+    max_steps: 6
+
+  - name: comparison_task
+    description: Look up two things and compare them
+    task: "Search for the height of the Eiffel Tower, then search for the height of the Empire State Building. Which one is taller?"
+    expected_contains:
+      - "Empire State"
+      - "taller"
+    max_steps: 7
+
+  # Calculation chains
+  - name: multi_step_calculation
+    description: Multiple calculations in sequence
+    task: "Use the calculator for each step: first calculate 15 * 20, then add 50 to that result, then divide by 5."
+    expected_contains:
+      - "70"
+    max_steps: 6
+
+  - name: percentage_calculation
+    description: Calculate percentage based on values
+    task: "Use the calculator to find what percentage 330 is of 443 (divide 330 by 443 and multiply by 100)."
+    expected_contains:
+      - "74"
+    max_steps: 5
+
+  # Real-world workflow scenarios
+  - name: data_lookup_and_process
+    description: Simulate looking up data and processing it
+    task: "Search for the population of Tokyo, then use the calculator to compute how many liters of water are used daily if each person uses 150 liters."
+    expected_contains:
+      - "billion"
+    max_steps: 6
+
+  - name: multi_factor_decision
+    description: Gather multiple data points to make a recommendation
+    task: "Search for information about Paris, then search for information about Tokyo. Which city should I visit if I prefer larger cities?"
+    expected_contains:
+      - "Tokyo"
+    max_steps: 8
