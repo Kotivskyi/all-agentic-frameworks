@@ -32,8 +32,12 @@ A comprehensive collection of agentic AI patterns implemented across multiple fr
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/all-agentic-architectures.git
-cd all-agentic-architectures
+git clone https://github.com/Kotivskyi/all-agentic-frameworks.git
+cd all-agentic-frameworks
+
+# Create and activate virtual environment
+uv venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install dependencies
 uv pip install -r requirements.txt
